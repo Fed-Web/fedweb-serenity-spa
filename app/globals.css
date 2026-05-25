@@ -1,0 +1,130 @@
+@import "tailwindcss";
+
+/* =============================================================
+   Tailwind v4 design tokens (@theme)
+   --------------------------------------------------------------
+   Defining tokens here generates corresponding utility classes
+   automatically:
+     --color-cream         → bg-cream / text-cream / ring-cream …
+     --color-charcoal      → bg-charcoal / text-charcoal …
+     --color-lavender      → bg-lavender / text-lavender …
+     --color-lavender-deep → text-lavender-deep …
+     --color-orange-soft   → bg-orange-soft / ring-orange-soft …
+     --font-sans           → font-sans
+     --font-display        → font-display
+     --radius-card         → rounded-card
+   Colors use oklch() for perceptual uniformity and predictable
+   tonal shifts across the cream / lavender / orange / charcoal
+   palette.
+============================================================= */
+@theme {
+  /* -- Surface & ink ------------------------------------------- */
+  --color-cream: oklch(0.972 0.012 82);
+  --color-cream-warm: oklch(0.952 0.018 78);
+  --color-ink: oklch(0.28 0.018 270);
+  --color-charcoal: oklch(0.18 0.014 270);
+
+  /* -- Lavender (signature accent) ----------------------------- */
+  --color-lavender: oklch(0.86 0.06 290);
+  --color-lavender-deep: oklch(0.55 0.13 285);
+
+  /* -- Soft orange (testimonial ribbon, workshop card) --------- */
+  --color-orange-soft: oklch(0.82 0.12 55);
+  --color-orange-deep: oklch(0.68 0.16 50);
+
+  /* -- Typography ---------------------------------------------- */
+  /* `--font-inter` and `--font-display-family` are injected by
+     next/font in app/layout.tsx. The fallback chain keeps the
+     site readable even if the network font fails to load. */
+  --font-sans:
+    var(--font-inter), ui-sans-serif, system-ui, -apple-system,
+    "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-display:
+    var(--font-display-family), var(--font-inter), ui-sans-serif,
+    system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+
+  /* -- Motion -------------------------------------------------- */
+  --ease-organic: cubic-bezier(0.22, 1, 0.36, 1);
+
+  /* -- Radii --------------------------------------------------- */
+  --radius-card: 1.75rem;
+}
+
+/* =============================================================
+   Base layer — global reset & typography defaults
+============================================================= */
+@layer base {
+  *,
+  *::before,
+  *::after {
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  html {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+    scroll-behavior: smooth;
+    /* Slightly tighter than browser default for premium feel. */
+    font-feature-settings:
+      "ss01" 1,
+      "cv11" 1;
+  }
+
+  body {
+    background-color: var(--color-cream);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    font-size: 16px;
+    line-height: 1.55;
+    min-height: 100dvh;
+  }
+
+  /* Selection — lavender wash on charcoal text. */
+  ::selection {
+    background: var(--color-lavender);
+    color: var(--color-charcoal);
+  }
+
+  /* Focus visible default — replaced per-component, but
+     never invisible. */
+  :focus-visible {
+    outline: none;
+  }
+
+  /* Display headings inherit the display family by default,
+     individual components override weight/tracking. */
+  h1,
+  h2,
+  h3,
+  .font-display {
+    font-family: var(--font-display);
+  }
+
+  /* Honour reduced-motion preferences for any non-Framer
+     animations / transitions on the page. */
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.001ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.001ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
+
+/* =============================================================
+   Utilities — small additions used in a couple of places
+============================================================= */
+@layer utilities {
+  /* Used by hero & curve typography for a gentle vertical
+     baseline shift that complements `font-display`. */
+  .text-balance {
+    text-wrap: balance;
+  }
+  .text-pretty {
+    text-wrap: pretty;
+  }
+}

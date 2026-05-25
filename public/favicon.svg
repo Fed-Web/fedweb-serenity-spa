@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <defs>
+    <linearGradient id="g" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="oklch(0.86 0.06 290)" />
+      <stop offset="100%" stop-color="oklch(0.55 0.13 285)" />
+    </linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="14" fill="oklch(0.972 0.012 82)"/>
+  <path
+    d="M14 38 C24 22, 40 22, 50 38"
+    fill="none"
+    stroke="url(#g)"
+    stroke-width="3.2"
+    stroke-linecap="round"
+  />
+  <circle cx="32" cy="46" r="2.8" fill="oklch(0.82 0.12 55)"/>
+</svg>
